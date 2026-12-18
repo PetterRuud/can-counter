@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>~*~ Petter &amp; Lene's Red Bull Page ~*~</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Comic Neue stands in for Comic Sans on phones that don't have it. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="pixel-can" viewBox="0 0 16 30" shape-rendering="crispEdges">
+        <rect x="2" y="0" width="12" height="2" fill="#808080" />
+        <rect x="1" y="2" width="14" height="26" fill="#C0C0C0" />
+        <rect x="1" y="2" width="7" height="26" fill="#0000AA" />
+        <rect x="1" y="2" width="14" height="1" fill="#808080" />
+        <rect x="6" y="9" width="4" height="6" fill="#FFFF00" />
+        <rect x="5" y="10" width="6" height="4" fill="#FFFF00" />
+        <rect x="1" y="18" width="14" height="3" fill="#FF0000" />
+        <rect x="3" y="3" width="1" height="24" fill="#FFFFFF" opacity="0.6" />
+        <rect x="1" y="27" width="14" height="1" fill="#808080" />
+        <rect x="2" y="28" width="12" height="2" fill="#808080" />
+      </symbol>
+    </svg>
+
+    <marquee class="welcome" id="welcome" scrollamount="7">
+      ★·.·´¯`·.·★ WELCOME 2 <span class="couple-shout">PETTER &amp; LENE</span>'S RED BULL HOMEPAGE!!! ★·.·´¯`·.·★ U R NOW ENTERING THE
+      CAFFEINE ZONE ★·.·´¯`·.·★ PLS SIGN OUR GUESTBOOK!!! ★·.·´¯`·.·★
+    </marquee>
+
+    <div class="page">
+      <div class="construction">
+        <svg viewBox="0 0 220 64" width="220" height="64" role="img" aria-label="Under construction">
+          <defs>
+            <pattern id="hazard" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="8" height="16" fill="#000" />
+              <rect x="8" width="8" height="16" fill="#FFD700" />
+            </pattern>
+          </defs>
+          <rect width="220" height="12" fill="url(#hazard)" />
+          <rect y="12" width="220" height="40" fill="#FFD700" />
+          <circle class="beacon" cx="14" cy="32" r="7" fill="#FF6600" />
+          <circle class="beacon late" cx="206" cy="32" r="7" fill="#FF6600" />
+          <text x="110" y="39" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="19" fill="#000">
+            UNDER CONSTRUCTION
+          </text>
+          <rect y="52" width="220" height="12" fill="url(#hazard)" />
+        </svg>
+        <p class="blink">This site is ALWAYS under construction!!!</p>
+      </div>
+
+      <div class="masthead">
+        <svg class="spin-can" width="40" height="75" aria-hidden="true"><use href="#pixel-can" /></svg>
+        <h1 class="rainbow" id="title">The Red Bull Counter</h1>
+        <svg class="spin-can" width="40" height="75" aria-hidden="true"><use href="#pixel-can" /></svg>
+      </div>
+      <p class="tagline"><i>~ a homepage about our favourite drink ~</i></p>
+
+      <hr class="rainbow-hr" />
+
+      <div class="win" role="group" aria-labelledby="win-title">
+        <div class="titlebar">
+          <span id="win-title">⚡ CanCounter.exe</span>
+          <span class="win-buttons" aria-hidden="true"><button tabindex="-1">_</button><button tabindex="-1">□</button><button tabindex="-1" id="close">×</button></span>
+        </div>
+        <table>
+          <tr>
+            <td><label for="start">Start date:</label></td>
+            <td><input type="date" id="start" required /></td>
+          </tr>
+          <tr>
+            <td><label for="rate-0" id="rate-label-0"></label></td>
+            <td><select id="rate-0"></select></td>
+          </tr>
+          <tr>
+            <td><label for="rate-1" id="rate-label-1"></label></td>
+            <td><select id="rate-1"></select></td>
+          </tr>
+        </table>
+      </div>
+
+      <section class="hits" aria-live="polite">
+        <p class="hits-label">We have drunk</p>
+        <div class="odometer" id="total" role="img"></div>
+        <p class="hits-label">cans of Red Bull!!! <span class="blink wow">WOW!!</span></p>
+        <p class="small" id="note"></p>
+      </section>
+
+      <hr class="rainbow-hr" />
+
+      <table class="corners" id="corners">
+        <tr></tr>
+      </table>
+
+      <hr class="rainbow-hr" />
+
+      <h2 class="wordart">~*~ Our CaN CoLLeCTioN ~*~</h2>
+      <p class="small" id="per-icon"></p>
+      <div class="wall" id="wall" role="img"></div>
+      <p class="legend">
+        <i class="pc sure"></i> = we def drank these (<b id="legend-sure">0</b>) &nbsp;
+        <i class="pc guess"></i> = prob drank these 2 (+<b id="legend-guess">0</b>) &nbsp;
+        <i class="pc maybe"></i> = maybe?? (up to <b id="legend-maybe">0</b>)
+      </p>
+
+      <hr class="rainbow-hr" />
+
+      <h2 class="wordart">Did U Know??</h2>
+      <ul class="facts" id="facts"></ul>
+
+      <hr class="rainbow-hr" />
+
+      <div class="webring">
+        <p>⚡ This site is a member of the <b>Energy Drink WebRing</b> ⚡</p>
+        <p>
+          [ <a href="./index.html">&lt;&lt; Prev</a> | <a href="#" id="random">Random</a> |
+          <a href="./flashy.html">Next &gt;&gt;</a> ]
+        </p>
+      </div>
+
+      <p>
+        <button class="btn95" id="sign">✍ Sign my Guestbook!</button>
+        <button class="btn95" id="view">📖 View my Guestbook</button>
+      </p>
+
+      <div class="badges" aria-label="Badges">
+        <span class="badge b1">Best viewed in<br />NETSCAPE 3.0</span>
+        <span class="badge b2">Made with<br />NOTEPAD</span>
+        <span class="badge b3">HTML 3.2<br />NOW!</span>
+        <span class="badge b4">56k<br />MODEM READY</span>
+        <span class="badge b5">⚡ RED BULL ⚡<br />FAN CLUB</span>
+      </div>
+
+      <p class="visitor">You are visitor number <span class="odometer mini" id="visits"></span></p>
+      <p class="small">Best viewed at 800x600 with your monitor turned all the way up.</p>
+      <p class="small">Last updated: <span id="updated"></span></p>
+      <p class="small">© 1998–2026 <span class="couple">Petter &amp; Lene</span> · <a href="./index.html">Back 2 the boring version</a></p>
+    </div>
+    <script type="module" src="./src/pages/geocities/main.ts"></script>
+  </body>
+</html>

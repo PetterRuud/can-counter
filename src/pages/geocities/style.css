@@ -1,0 +1,556 @@
+/* Deliberately 1998. Tiled starfield, Comic Sans, bevels, blinking things. */
+
+:root {
+  --comic: 'Comic Sans MS', 'Comic Neue', 'Chalkboard SE', cursive;
+  --win: Tahoma, 'MS Sans Serif', Geneva, Verdana, sans-serif;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #ffff66;
+  font: 16px/1.4 var(--comic);
+  background-color: #000022;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12px 18px, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 58px 92px, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 132px 44px, #ffffaa 50%, transparent 51%),
+    radial-gradient(1px 1px at 90px 140px, #aaddff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 150px 120px, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 30px 130px, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 110px 10px, #ffaaff 50%, transparent 51%);
+  background-size: 160px 160px;
+}
+
+a {
+  color: #00ffff;
+}
+
+a:visited {
+  color: #ff99ff;
+}
+
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 12px 12px 40px;
+  text-align: center;
+}
+
+.small {
+  font-size: 13px;
+  color: #cccccc;
+}
+
+/* ---------- Marquee ---------- */
+.welcome {
+  display: block;
+  padding: 6px 0;
+  background: #000080;
+  border-top: 3px ridge #c0c0c0;
+  border-bottom: 3px ridge #c0c0c0;
+  color: #ffff00;
+  font: bold 18px var(--comic);
+}
+
+/* ---------- Blinky bits ---------- */
+.blink {
+  animation: blink 1s steps(1, end) infinite;
+}
+
+@keyframes blink {
+  50% {
+    visibility: hidden;
+  }
+}
+
+.wow {
+  color: #ff3333;
+  font-weight: bold;
+}
+
+.construction {
+  margin: 14px 0 6px;
+}
+
+.construction svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.construction p {
+  margin: 4px 0 0;
+  color: #ffd700;
+  font-weight: bold;
+}
+
+.beacon {
+  animation: beacon 1s steps(1, end) infinite;
+}
+
+.beacon.late {
+  animation-delay: 0.5s;
+}
+
+@keyframes beacon {
+  50% {
+    fill: #661100;
+  }
+}
+
+/* ---------- Masthead ---------- */
+.masthead {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.rainbow {
+  margin: 0;
+  font: bold clamp(30px, 7vw, 46px) / 1.1 var(--comic);
+  text-shadow: 3px 3px 0 #000;
+  animation: hue 3s linear infinite;
+}
+
+@keyframes hue {
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+
+.spin-can {
+  flex: none;
+  animation: spin3d 1.6s linear infinite;
+}
+
+.spin-can.small {
+  display: block;
+  margin: 6px auto;
+}
+
+@keyframes spin3d {
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+.tagline {
+  margin: 6px 0 0;
+  color: #ff99ff;
+}
+
+.rainbow-hr {
+  width: 90%;
+  height: 6px;
+  margin: 26px auto;
+  border: 0;
+  background: linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, magenta, red);
+  background-size: 200% 100%;
+  animation: slide 2s linear infinite;
+}
+
+@keyframes slide {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+/* ---------- The Windows 95 window ---------- */
+.win {
+  width: min(100%, 440px);
+  margin: 0 auto;
+  padding: 3px;
+  text-align: left;
+  color: #000;
+  font: 13px var(--win);
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #ffffff #000000 #000000 #ffffff;
+  box-shadow:
+    inset -1px -1px #808080,
+    inset 1px 1px #dfdfdf,
+    6px 6px 0 rgb(0 0 0 / 0.5);
+  color-scheme: light;
+}
+
+.win.shake {
+  animation: shake 0.4s;
+}
+
+@keyframes shake {
+  25% {
+    transform: translateX(-8px);
+  }
+  50% {
+    transform: translateX(8px);
+  }
+  75% {
+    transform: translateX(-4px);
+  }
+}
+
+.titlebar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 3px 3px 6px;
+  color: #fff;
+  font-weight: bold;
+  background: linear-gradient(90deg, #000080, #1084d0);
+}
+
+.win-buttons button,
+.btn95 {
+  color: #000;
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #ffffff #000000 #000000 #ffffff;
+  box-shadow:
+    inset -1px -1px #808080,
+    inset 1px 1px #dfdfdf;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.win-buttons button {
+  width: 20px;
+  height: 18px;
+  margin-left: 2px;
+  padding: 0;
+  font: bold 12px/1 var(--win);
+}
+
+.win-buttons button:active,
+.btn95:active {
+  border-color: #000000 #ffffff #ffffff #000000;
+  box-shadow:
+    inset 1px 1px #808080,
+    inset -1px -1px #dfdfdf;
+}
+
+.win table {
+  width: 100%;
+  border-spacing: 8px;
+}
+
+.win td:first-child {
+  width: 40%;
+  font-weight: bold;
+}
+
+.win input,
+.win select {
+  width: 100%;
+  padding: 3px 4px;
+  color: #000;
+  font: 13px var(--win);
+  background: #fff;
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+  border-radius: 0;
+}
+
+.win input:focus-visible,
+.win select:focus-visible,
+.btn95:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: -4px;
+}
+
+.btn95 {
+  margin: 4px;
+  padding: 6px 12px;
+  font: bold 13px var(--win);
+}
+
+/* ---------- Hit counter ---------- */
+.hits {
+  margin-top: 24px;
+}
+
+.hits-label {
+  margin: 8px 0;
+  font-size: 22px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.odometer {
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px;
+  background: #333;
+  border: 4px ridge #999;
+}
+
+.odometer span {
+  display: inline-block;
+  width: 1.1em;
+  padding: 2px 0;
+  text-align: center;
+  color: #00ff00;
+  font: bold clamp(30px, 8vw, 44px) 'Courier New', monospace;
+  text-shadow: 0 0 6px #00ff00;
+  background: linear-gradient(#000 0 47%, #2a2a2a 50%, #000 53%);
+}
+
+.odometer.mini {
+  vertical-align: middle;
+  padding: 2px;
+  border-width: 2px;
+}
+
+.odometer.mini span {
+  font-size: 16px;
+  color: #ff4444;
+  text-shadow: 0 0 4px #ff0000;
+}
+
+/* ---------- Corners ---------- */
+.corners {
+  width: 100%;
+  border: 5px outset #c0c0c0;
+  border-spacing: 6px;
+  background: #330066;
+}
+
+.corners td {
+  width: 50%;
+  padding: 12px;
+  vertical-align: top;
+  border: 3px inset #c0c0c0;
+  background: #000044;
+}
+
+.corners h3 {
+  margin: 0;
+  color: #00ffff;
+  font: bold 20px var(--comic);
+}
+
+.new {
+  display: inline-block;
+  padding: 1px 4px;
+  color: #ffff00;
+  font: bold 11px Verdana, sans-serif;
+  background: #ff0000;
+  transform: rotate(-8deg);
+  animation: new-flash 1s steps(1, end) infinite;
+}
+
+@keyframes new-flash {
+  50% {
+    color: #ff0000;
+    background: #ffff00;
+  }
+}
+
+.corner-count {
+  margin: 4px 0;
+  color: #fff;
+  font: bold 22px 'Times New Roman', serif;
+}
+
+.corner-count .count {
+  color: #ff3333;
+  font-size: 40px;
+}
+
+/* ---------- Can collection ---------- */
+.wordart {
+  margin: 0 0 8px;
+  color: #ff00ff;
+  font: 900 clamp(24px, 6vw, 32px) Impact, 'Arial Black', sans-serif;
+  letter-spacing: 1px;
+  text-shadow:
+    2px 2px 0 #00ffff,
+    4px 4px 0 #0000ff;
+  transform: skew(-8deg);
+}
+
+.wall {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  max-width: 640px;
+  min-height: 30px;
+  margin: 8px auto;
+  padding: 10px;
+  background: #000;
+  border: 4px ridge #c0c0c0;
+}
+
+.pc {
+  display: inline-block;
+  width: 10px;
+  height: 18px;
+  vertical-align: middle;
+}
+
+.pc.sure {
+  background: linear-gradient(90deg, #0000aa 50%, #c0c0c0 50%);
+  box-shadow:
+    inset 0 3px #808080,
+    inset 0 -3px #808080;
+}
+
+.pc.guess {
+  background: #ff0000;
+  box-shadow:
+    inset 0 3px #800000,
+    inset 0 -3px #800000;
+}
+
+.pc.maybe {
+  border: 1px dotted #c0c0c0;
+}
+
+.legend {
+  font-size: 14px;
+  color: #ffffff;
+}
+
+/* ---------- Facts ---------- */
+.facts {
+  max-width: 580px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  color: #ffffff;
+}
+
+.facts li {
+  position: relative;
+  margin: 12px 0;
+  padding-left: 32px;
+}
+
+.facts li::before {
+  content: '★';
+  position: absolute;
+  left: 0;
+  top: -2px;
+  color: #ffff00;
+  font-size: 22px;
+  line-height: 1;
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.facts b {
+  color: #00ff00;
+}
+
+/* ---------- Webring, guestbook, badges ---------- */
+.webring {
+  display: inline-block;
+  padding: 8px 16px;
+  color: #fff;
+  font: 15px 'Times New Roman', serif;
+  background: #000080;
+  border: 4px outset #c0c0c0;
+}
+
+.webring p {
+  margin: 4px 0;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 18px 0;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 31px;
+  text-align: center;
+  font: bold 9px/1.1 Verdana, sans-serif;
+  border: 2px outset #dddddd;
+}
+
+.b1 {
+  color: #fff;
+  background: linear-gradient(#003366, #006699);
+}
+
+.b2 {
+  color: #000;
+  background: #ffffcc;
+}
+
+.b3 {
+  color: #ffff00;
+  background: #990000;
+}
+
+.b4 {
+  color: #00ff00;
+  background: #000;
+}
+
+.b5 {
+  color: #000;
+  background: linear-gradient(90deg, #c0c0c0, #ffffff, #c0c0c0);
+}
+
+.visitor {
+  color: #fff;
+}
+
+/* ---------- Cursor trail ---------- */
+.trail {
+  position: fixed;
+  z-index: 99;
+  pointer-events: none;
+  font-size: 16px;
+  transform: translate(-50%, -50%);
+  animation: trail 0.8s linear forwards;
+}
+
+@keyframes trail {
+  to {
+    opacity: 0;
+    transform: translate(-50%, 20px) scale(0.3) rotate(180deg);
+  }
+}
+
+@media (max-width: 520px) {
+  .masthead .spin-can {
+    width: 26px;
+    height: 49px;
+  }
+
+  .corners td {
+    display: block;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
+}

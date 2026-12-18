@@ -2,6 +2,12 @@
 
 How many Red Bulls have we had since a given date? Pick a start date, pick how many a day each of us usually drinks, and it estimates the total.
 
+It comes in three styles, all sharing the same maths and saved settings:
+
+- `index.html`: Classic. Navy, one big number, the can wall.
+- `flashy.html`: Flashy. Animations everywhere: floating cans, sparks, count-ups, neon. Calms down if your device asks for reduced motion.
+- `geocities.html`: GeoCities. A 1998 homepage, with a hit counter, a webring and a guestbook that's under construction.
+
 ## Run it
 
 ```sh
@@ -36,7 +42,9 @@ Settings are saved in the browser (`localStorage`), so the page remembers them b
 
 ## Code
 
-- `src/counter.ts` — all the maths (pure, no DOM; `today` is passed in)
-- `src/settings.ts` — defaults, plus loading and validating saved settings
-- `src/format.ts` — number and unit formatting
-- `src/main.ts` — wires it all to the page
+- `src/counter.ts`: all the maths (pure, no DOM; `today` is passed in)
+- `src/view.ts`: turns the controls into everything a page shows
+- `src/settings.ts`: names, defaults, and loading and validating saved settings
+- `src/format.ts`: number and unit formatting
+- `src/app.ts`: shared page plumbing (dropdowns, saving, midnight refresh)
+- `src/pages/*/`: one folder per style, each with its own `main.ts` and `style.css`
