@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0A1A3F" />
+    <title>Can Counter</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800;1,900&family=Barlow:wght@400;600;800&display=swap"
+    />
+  </head>
+  <body>
+    <main class="app">
+      <header class="top">
+        <div class="brand"><i aria-hidden="true"></i>CAN<b>COUNTER</b></div>
+        <label class="since">Counting since <input type="date" id="start" required /></label>
+      </header>
+
+      <section class="hero" aria-live="polite">
+        <div class="sun" aria-hidden="true"></div>
+        <p class="kicker">Together we've had about</p>
+        <p class="big" id="total">0</p>
+        <p class="unit">Red Bulls</p>
+        <p class="note" id="note"></p>
+        <div class="range" id="range">
+          <div class="track"><div class="pin" id="pin"></div></div>
+          <div class="ends">
+            <span>at least <b id="low">0</b></span>
+            <span>at most <b id="high">0</b></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="people" id="people" aria-label="Cans per person"></section>
+
+      <section class="wall-box" aria-labelledby="wall-title">
+        <div class="wall-head">
+          <h2 id="wall-title">The can wall</h2>
+          <span id="per-icon"></span>
+        </div>
+        <div class="wall" id="wall" role="img"></div>
+        <div class="legend">
+          <span class="key"><i class="can sure"></i><span><b id="legend-sure">0</b> for sure</span></span>
+          <span class="key"><i class="can guess"></i><span><b id="legend-guess">+0</b> more for the best guess</span></span>
+          <span class="key"><i class="can maybe"></i><span>up to <b id="legend-maybe">0</b> on the biggest days</span></span>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Fun facts">
+        <div><b id="litres">0 L</b><span>drunk</span></div>
+        <div><b id="caffeine">0 g</b><span>caffeine</span></div>
+        <div><b id="stack">0 m</b><span>tall if stacked</span></div>
+        <div><b id="per-week">0</b><span>cans a week</span></div>
+      </section>
+
+      <div class="band" aria-hidden="true"></div>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
